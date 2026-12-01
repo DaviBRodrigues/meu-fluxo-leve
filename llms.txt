@@ -1,0 +1,39 @@
+# Equilibra
+
+> Aplicação web de controle financeiro pessoal em português do Brasil: contas, receitas e despesas, orçamentos, investimentos em caixinhas, metas, relatórios, análise por IA e liberação de acesso por assinatura.
+
+O repositório contém o front-end React (Vite + TypeScript) e o backend no Lovable Cloud
+(Postgres com RLS, Auth, Storage e Edge Functions em Deno). Não há servidor próprio no código.
+
+## Documentação
+
+- [AGENTS.md](/AGENTS.md): regras obrigatórias para quem altera o código.
+- [docs/REGRAS-DE-NEGOCIO.md](/docs/REGRAS-DE-NEGOCIO.md): regras de negócio definidas pelo dono do produto.
+- [docs/MODELO-DADOS.md](/docs/MODELO-DADOS.md): tabelas, colunas, enums, políticas RLS e funções SQL.
+- [docs/ARQUITETURA.md](/docs/ARQUITETURA.md): organização do código e caminho de uma ação.
+- [docs/FUNCIONALIDADES.md](/docs/FUNCIONALIDADES.md): o que cada tela faz.
+- [docs/FUNCOES-BACKEND.md](/docs/FUNCOES-BACKEND.md): funções server-side e a chamada de IA.
+
+## Código-fonte
+
+- [src/App.tsx](/src/App.tsx): rotas e proteção de acesso.
+- [src/pages/](/src/pages/): uma tela por rota.
+- [src/hooks/](/src/hooks/): um hook por domínio de dados.
+- [src/components/](/src/components/): blocos por domínio e primitivos de interface.
+- [supabase/migrations/](/supabase/migrations/): schema versionado, fonte da verdade do banco.
+- [supabase/functions/](/supabase/functions/): funções server-side em Deno.
+
+## Regras que não podem ser violadas
+
+- Saldo nunca é calculado no navegador: só pela função SQL `update_account_balance`.
+- Transferências atualizam os dois saldos e ficam fora do total de receitas e despesas.
+- Exclusão no fluxo normal é lógica, com registro em `activity_logs`; a física só na tela de histórico.
+- Toda tabela nova precisa de RLS habilitada, políticas e grant explícito.
+- Datas em fuso local, formato YYYY-MM-DD.
+- Chamadas de IA só em função server-side; a chave do gateway é secreta.
+- Privilégio vem de `public.user_roles`, nunca de metadata do usuário.
+
+## Optional
+
+- [public/](/public/): arquivos estáticos.
+- [src/components/ui/](/src/components/ui/): primitivos de interface gerados pelo shadcn/ui.
